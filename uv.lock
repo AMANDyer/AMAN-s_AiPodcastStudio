@@ -1365,6 +1365,17 @@ wheels = [
 ]
 
 [[package]]
+name = "npx"
+version = "0.1.6"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/10/5f/bedde14c7f0a03af8e1c06a66f3cf4bc44646ce67d1adfa455851e70c2cf/npx-0.1.6-py3-none-any.whl", hash = "sha256:42311219c2af12470c6785f49c366798d67f3583aea18d73c2679d3eb13359a9", size = 10620, upload-time = "2024-06-21T14:46:58.624Z" },
+]
+
+[[package]]
 name = "numpy"
 version = "2.4.2"
 source = { registry = "https://pypi.org/simple" }
@@ -1740,6 +1751,7 @@ dependencies = [
     { name = "google-generativeai" },
     { name = "httpx" },
     { name = "langdetect" },
+    { name = "npx" },
     { name = "numpy" },
     { name = "piper" },
     { name = "pydantic" },
@@ -1761,6 +1773,7 @@ requires-dist = [
     { name = "google-generativeai", specifier = ">=0.8.6" },
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "langdetect", specifier = ">=1.0.9" },
+    { name = "npx", specifier = ">=0.1.6" },
     { name = "numpy", specifier = ">=2.4.2" },
     { name = "piper", specifier = ">=0.14.5" },
     { name = "pydantic", specifier = ">=2.12.5" },

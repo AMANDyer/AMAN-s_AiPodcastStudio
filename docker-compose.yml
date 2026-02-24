@@ -19,13 +19,14 @@ services:
     volumes:
       - .:/app
       - ./podcasts:/app/podcasts
+      - ./frontend/build:/app/build
     depends_on:
       - redis
     environment:
       - REDIS_URL=redis://redis:6379/0
       - DATABASE_URL=sqlite:////app/podcast.db
       # Add other env vars if needed (GEMINI_API_KEY, etc.)
-    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --ws websockets
 
 volumes:
   redis-data:

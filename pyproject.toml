@@ -11,6 +11,7 @@ dependencies = [
     "google-generativeai>=0.8.6",
     "httpx>=0.28.1",
     "langdetect>=1.0.9",
+    "npx>=0.1.6",
     "numpy>=2.4.2",
     "piper>=0.14.5",
     "pydantic>=2.12.5",

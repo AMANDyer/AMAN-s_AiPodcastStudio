@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 import base64
 import os
 import uuid
-
+from app.routers import history
 from app.database import Base, engine, get_db
 from app.routers import auth, podcast, admin
 from app.utils.auth import get_current_user
@@ -14,26 +14,18 @@ from app.utils.language import detect_language
 from app.utils.rate_limiter import check_rate_limit
 from app.models.log import UsageLog
 
-app = FastAPI(title="Podcast TTS Service")
+app = FastAPI(title="Aman's AI Podcast Studio")
 
 # Create tables on startup
 Base.metadata.create_all(bind=engine)
 
-# Mount static folder for UI
-app.mount("/static", StaticFiles(directory="static"), name="static")
-
-# Mount saved podcasts folder
-app.mount("/podcasts", StaticFiles(directory="podcasts"), name="podcasts")
-
-# Include API routers
+# Include API routers (before mounts to avoid conflicts)
 app.include_router(auth.router)
 app.include_router(podcast.router)
 app.include_router(admin.router)
+app.include_router(history.router)
 
-@app.get("/")
-def root():
-    return {"message": "API is running! Try /docs or /static/index.html for UI"}
-
+# WebSocket endpoint (define BEFORE static mount so it's not intercepted)
 @app.websocket("/ws")
 async def websocket_podcast(websocket: WebSocket, db: Session = Depends(get_db)):
     await websocket.accept()
@@ -115,3 +107,9 @@ async def websocket_podcast(websocket: WebSocket, db: Session = Depends(get_db))
     except Exception as e:
         await websocket.send_text(f"Error: {str(e)}")
         print(f"WS error: {e}")
+
+# Keep podcasts mount
+app.mount("/podcasts", StaticFiles(directory="podcasts"), name="podcasts")
+
+# Serve React build at ROOT URL (use container path) - AFTER WS endpoint
+app.mount("/", StaticFiles(directory="build", html=True), name="frontend")
